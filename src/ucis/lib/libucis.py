@@ -132,11 +132,15 @@ def ucis_err_func_py(userdata, errdata_p : ucisErr_s):
     
     raise Exception("Hit UCIS Error: " + str(errdata.contents.msgno))
     
-ucis_err_func = UCIS_ERR_FUNC_T(ucis_err_func_py)
+# C-callable wrapper for ucis_err_func_py. Created by load_ucis_library(), not
+# at import: a ctypes callback allocates a libffi closure, and freeing it when
+# the interpreter exits is suspected of aborting on some systems. Held in a global because the
+# library keeps a pointer to it.
+ucis_err_func = None
 
 # Load the specified UCIS library
 def load_ucis_library(lib):
-    global _lib, _funcs
+    global _lib, _funcs, ucis_err_func
     
     _lib = CDLL(lib)
     for f in fspec.keys():
@@ -147,6 +151,8 @@ def load_ucis_library(lib):
         logging.debug("add: f=" + str(f) + " func=" + str(func))
         _funcs.add(f, func)
         
+    if ucis_err_func is None:
+        ucis_err_func = UCIS_ERR_FUNC_T(ucis_err_func_py)
     _funcs.ucis_RegisterErrorHandler(ucis_err_func, None)
     
 def get_ucis_library():
