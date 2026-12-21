@@ -1,3 +1,6 @@
+## 0.2.3
+- `ucis.lib`: create the UCIS error-handler callback when a UCIS library is loaded, rather than when the module is imported. Importing `ucis.lib` no longer allocates a ctypes callback, which is the likely cause of an abort at Python exit on Oracle Linux 8 (#54, fvutils/pyvsc#230)
+
 ## 0.2.2
 - Merge: carry covergroup, coverpoint and cross options (goal, at_least, auto_bin_max, detect_overlap, strobe, comment, per_instance, merge_instances, get_inst_coverage) into the merged database, instead of resetting them to defaults (#50). Covers `DbMerger` and the SQLite merger used by `ucis merge` and `ucis convert`. When sources disagree the first wins and a warning is logged.
 - SQLite: looking up a covergroup or coverpoint no longer erases its stored comment

@@ -1,5 +1,5 @@
 
-BASE = "0.2.2"
+BASE = "0.2.3"
 SUFFIX = ""
 
 __version__ = (BASE, SUFFIX)
